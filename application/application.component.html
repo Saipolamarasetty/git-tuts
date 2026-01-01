@@ -1,0 +1,94 @@
+<p>application works!</p>
+<div class="menti-shell" [attr.data-theme]="activeTheme">
+  
+  <div class="host-toolbar" *ngIf="isHost">
+    <div class="toolbar-section">
+      <button (click)="isLocked = !isLocked" class="btn-host">
+        {{ isLocked ? '▶ Resume' : '⏸ Pause' }}
+      </button>
+      <button (click)="extendTime()" class="btn-host">+10s Extend</button>
+    </div>
+
+    <div class="toolbar-section">
+      <label>Leaderboard Mode:</label>
+      <select [(ngModel)]="leaderboardMode" class="select-host">
+        <option value="on">Always On</option>
+        <option value="off">Always Hidden</option>
+        <option value="end-only">Show at End</option>
+      </select>
+    </div>
+
+    <div class="toolbar-section">
+      <label>Theme:</label>
+      <select [(ngModel)]="activeTheme" class="select-host">
+        <option value="blue">Blue Mode</option>
+        
+        <option value="green">Green Mode</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="presentation-area">
+    <div class="timer-ring" [class.danger]="timeLeft <10">
+      {{ timeLeft }}s
+    </div>
+
+    <div class="card main-card">
+      <h1 class="question-text">Angular is primarily maintained by which company?</h1>
+      @if (isLocked) {
+        <div class="lock-tag">ANSWERS LOCKED</div>
+      }
+    </div>
+
+    <div class="options-grid">
+      <button class="opt-btn" [disabled]="isLocked"><strong>(A)</strong> Google</button>
+      <button class="opt-btn" [disabled]="isLocked"><strong>(B)</strong> Facebook</button>
+      
+      <button class="opt-btn" [disabled]="isLocked"><strong>(C)</strong> Microsoft</button>
+      <button class="opt-btn" [disabled]="isLocked"><strong>(D)</strong> Amazon</button>
+    </div>
+
+    <div class="bottom-grid">
+      
+      <div class="card glass">
+        <h3>Leaderboard</h3>
+        @if (shouldShowLeaderboard()) {
+          @for (p of leaderboard; track p.name) {
+            <div class="list-row animate-in">
+              <span>{{p.name}}</span>
+              <span [style.color]="p.color">{{p.change}}</span>
+              <span class="bold">{{p.score}} pts</span>
+            </div>
+          }
+        } @else {
+          <div class="hidden-msg">
+            <p>Leaderboard is hidden by host</p>
+            <small *ngIf="leaderboardMode === 'end-only'">(Will reveal when timer reaches 0)</small>
+          </div>
+        }
+      </div>
+
+      <div class="card glass">
+        <h3>Anonymous Q&A</h3>
+        <div class="qa-input-wrapper">
+          <input [(ngModel)]="newQuestion" placeholder="Ask a question..." class="qa-field">
+          <div class="qa-controls">
+            <label><input type="checkbox" [(ngModel)]="isAnonymous"> Anon</label>
+            <button (click)="addQA()" class="btn-send">Send</button>
+          </div>
+        </div>
+        <div class="qa-list">
+          @for (q of qaList; track q.text) {
+            <div class="list-row">
+              <span class="qa-body">
+                <small>{{q.anon ? 'Anonymous' : 'Participant'}}:</small> {{q.text}}
+              </span>
+              <button class="vote-btn" (click)="upvote(q)">▲ {{q.votes}}</button>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+ </div> 

@@ -1,0 +1,121 @@
+:root { 
+  --bg: #0052cc; 
+  --card-bg: white; 
+  --text: #333; 
+  --accent: #00d2ff;
+}
+
+[data-theme='blue'] { 
+  --bg: #070215; 
+  --card-bg: #112240; 
+  --text: #ccd6f6; 
+}
+[data-theme='green'] { 
+  --bg: #189124; 
+  --card-bg: #112240; 
+  --text: #ccd6f6; 
+}
+
+.menti-shell {
+  background: var(--bg); 
+  background: linear-gradient(135deg, var(--bg) 0%, #003d99 100%);
+  color: white; 
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif; 
+  transition: 0.5s; 
+  padding: 20px;
+}
+
+.host-toolbar {
+  background: rgba(255,255,255,0.1); 
+  padding: 10px; 
+  border-radius: 10px;
+  display: flex; 
+  gap: 10px; 
+  margin-bottom: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.timer-ring {
+  width: 100px; 
+  height: 100px; 
+  border: 5px solid var(--accent);
+  border-radius: 50%; 
+  display: flex; 
+  align-items: center;
+  justify-content: center; 
+  margin: 0 auto 20px; 
+  font-size: 2.2rem;
+  font-weight: bold;
+  box-shadow: 0 0 20px var(--accent);
+  background: rgba(0,0,0,0.1);
+}
+
+.card {
+  background: var(--card-bg); 
+  color: var(--text);
+  border-radius: 40px; 
+  padding: 30px; 
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.main-card { padding: 60px; text-align: center; position: relative; }
+
+.options-grid {
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 15px; 
+  margin-bottom: 30px;
+}
+
+.opt-btn {
+  background: white; 
+  border: 2px solid transparent; 
+  padding: 20px; 
+  border-radius: 30px;
+  font-weight: bold; 
+  cursor: pointer; 
+  text-align: left;
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.bottom-grid {
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 20px;
+}
+
+.glass { 
+  background: rgba(255,255,255,0.1); 
+  color: white; 
+  backdrop-filter: blur(10px); 
+  border-radius: 20px; 
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.list-row {
+  display: flex; 
+  justify-content: space-between; 
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.danger { 
+  border-color: #ff4757; 
+  color: #ff4757; 
+  box-shadow: 0 0 20px #ff4757; 
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
